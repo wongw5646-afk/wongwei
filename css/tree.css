@@ -282,3 +282,8 @@
 .leaf-name { margin-left: 5px; font-weight: 700; letter-spacing: .02em; }
 .tree-home .leaf-num { white-space: nowrap; padding: 2px 8px; }
 @media (max-width: 899px) { .tree-home .leaf-num { font-size: .58rem; padding: 2px 6px; } }
+
+/* project leaves show a faint, soft, colour-tinted peek of their picture so they're easy to spot;
+   hovering brings the full picture in */
+.leaf.proj .leaf-img { opacity: .5; filter: blur(1.2px) saturate(.6); mix-blend-mode: luminosity; transition: opacity .4s, scale .6s cubic-bezier(.2, .8, .2, 1), filter .4s; }
+.leaf.proj.on .leaf-img { opacity: 1; filter: none; mix-blend-mode: normal; }

@@ -1474,3 +1474,43 @@ body :is(#__, *), body :is(#__, *)::before, body :is(#__, *)::after {
 .vs-endrow .vs-render { overflow: hidden; border-radius: 14px; }
 .vs-endrow .vs-render img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .vs-endrow { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Section tracker on the left of project pages (js/sectionnav.js)
+   ========================================================= */
+.sec-rail {
+  position: fixed; left: 14px; top: 50%; z-index: 40; transform: translate(-8px, -50%);
+  opacity: 0; pointer-events: none; transition: opacity .4s ease, transform .4s ease;
+}
+.sec-rail.on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.sec-rail ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.sec-rail .sr-track { position: absolute; left: 11px; top: 8px; bottom: 8px; width: 1.5px; background: rgba(255, 255, 255, .16); border-radius: 2px; }
+.sec-rail .sr-fill { position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); border-radius: 2px; transition: transform .15s linear; }
+.sec-rail a {
+  position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none;
+  color: rgba(255, 255, 255, .45); font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+}
+.sec-rail .sr-num {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg, #0F1B3D); border: 1.5px solid rgba(255, 255, 255, .22);
+  transition: background .3s, border-color .3s, color .3s, transform .3s;
+}
+.sec-rail .sr-name {
+  white-space: nowrap; padding: 5px 10px; border-radius: 999px;
+  background: rgba(10, 20, 48, .85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
+  opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s, color .3s; pointer-events: none;
+}
+.sec-rail a.past { color: rgba(255, 255, 255, .75); }
+.sec-rail a.past .sr-num { border-color: var(--accent); }
+.sec-rail a.active { color: #fff; }
+.sec-rail a.active .sr-num { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.12); }
+.sec-rail a.active .sr-name { opacity: 1; transform: none; color: #fff; }
+/* hover the tracker: every section name shows */
+.sec-rail:hover .sr-name { opacity: 1; transform: none; pointer-events: auto; }
+.sec-rail a:hover { color: #fff; }
+.sec-rail a:hover .sr-num { border-color: #fff; }
+.sec-rail a:focus-visible .sr-num { outline: 2px solid #fff; outline-offset: 2px; }
+/* phones and small windows: no room, so it hides */
+@media (max-width: 900px) { .sec-rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sec-rail, .sec-rail * { transition: none !important; } }
