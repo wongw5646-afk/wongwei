@@ -242,3 +242,11 @@
 .ig-sol-main img { max-height: 460px; }
 .ig-gap { margin-top: clamp(36px, 4vw, 64px); padding: clamp(24px, 3vw, 48px); }
 .ig-adjust > div { padding: clamp(16px, 1.8vw, 28px); }
+.ig-adjust-art .swh { fill: #FFE6F0; stroke: #FF3D8B; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.ig-adjust-art .lock { fill: #FF3D8B; stroke: #111; stroke-width: 2.5; }
+.ig-adjust-art .lockarc { stroke-width: 3.5; }
+
+/* most important insight: supporting points */
+.ig-insight-points { list-style: none; margin: clamp(20px, 2.4vw, 32px) 0 0; padding: 0; display: grid; gap: 12px; }
+.ig-insight-points li { padding-left: 16px; border-left: 3px solid var(--accent); font-size: clamp(.95rem, 1.1vw, 1.08rem); line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.ig-insight-points b { color: #fff; }

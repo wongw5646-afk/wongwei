@@ -1514,3 +1514,9 @@ body :is(#__, *), body :is(#__, *)::before, body :is(#__, *)::after {
 /* phones and small windows: no room, so it hides */
 @media (max-width: 900px) { .sec-rail { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sec-rail, .sec-rail * { transition: none !important; } }
+
+/* "About me" hover menu: résumé download */
+.nav-menu.nav-menu-small { width: min(240px, 86vw); }
+.nm-dl { font-size: 1.4rem !important; }
+@media (max-width: 520px) { .nav-menu.nav-menu-small { right: -20px; } }
+@media (max-width: 420px) { .topbar .nav .nav-caret { display: none; } }
