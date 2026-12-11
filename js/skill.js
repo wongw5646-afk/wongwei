@@ -40,6 +40,7 @@
       b.innerHTML = '<img loading="lazy" alt=""><span class="sk-cap"></span>';
       b.querySelector("img").src = "images-web/" + im.src;
       b.querySelector("img").alt = im.caption || s.title;
+      if (im.fill) { b.querySelector("img").classList.add("sk-fill"); b.querySelector("img").style.objectPosition = im.fill; }
       b.querySelector(".sk-cap").textContent = im.caption || "";
       if (im.hover) {   // a second picture that shows while the mouse is over the tile
         var h2 = document.createElement("img");

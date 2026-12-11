@@ -217,3 +217,4 @@
 /* Hand Models cards: no lighten or glow on hover */
 .sk-set:hover img, .sk-set:focus-visible img, .sk-set img { filter: none !important; }
 .sk-set:hover, .sk-set:focus-visible, .sk-set:hover .sks-frame { box-shadow: none !important; transform: none !important; outline: none; }
+.sk-item img.sk-fill { object-fit: cover !important; }

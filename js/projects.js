@@ -347,7 +347,8 @@ images: [
   { src: "skills/cad-seat-red.jpg", caption: "Stool in red translucent material" },
   { src: "skills/cad-seat-yellow.jpg", caption: "Stool in glossy yellow" },
   { src: "skills/cad-donut.jpg", caption: "Ring frame, action shot" },
-  { src: "skills/cad-car.jpg", hover: "skills/cad-car-exploded.jpg", caption: "Toy car (hover for the exploded view)" }
+  { src: "skills/cad-car.jpg", hover: "skills/cad-car-exploded.jpg", caption: "Toy car (hover for the exploded view)" },
+  { src: "skills/cad-figure.jpg", caption: "Brick figure with a straw hat, outdoor scene", fill: "50% 52%" }   // fill: zoomed in to fill the tile
     ]
   },
   {
