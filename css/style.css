@@ -1559,3 +1559,32 @@ body :is(#__, *), body :is(#__, *)::before, body :is(#__, *)::after {
 .nm-label.nm-label-first { border-top: 0; padding-top: 4px; }
 .nm-thumb.nm-collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--white); }
 .nm-thumb.nm-collage img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Whiddi Final Model, laid out like the Squarespace page ---- */
+.wh-f2-row1 { display: grid; grid-template-columns: 377fr 266fr 322fr 322fr; column-gap: 2%; align-items: start; margin-bottom: clamp(40px, 6vw, 90px); }
+.wh-f2-row1 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.wh-f2-row1 img { display: block; width: 100%; height: auto; }
+.wh-f2-a { margin-top: 3.2%; }
+.wh-f2-b { margin-top: 6.5%; }
+.wh-f2-c { margin-top: 19.5%; }
+.wh-f2-d { margin-top: 0; }
+.wh-final.wh-f2-row2 { grid-template-columns: 544fr 655fr; column-gap: 1%; align-items: stretch; }
+.wh-f2-row2 .wh-grid4 { gap: 1.7%; }
+.wh-f2-row2 .wh-grid4 .card { aspect-ratio: 322 / 265; overflow: hidden; }
+.wh-f2-row2 .wh-grid4 .card img { width: 100%; height: 100%; object-fit: cover; }
+.wh-f2-kitchen { display: block; height: 100%; overflow: hidden; border-radius: var(--r, 14px); padding: 0; border: 0; }
+.wh-f2-kitchen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) {
+  .wh-f2-row1 { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .wh-f2-row1 .zoom { margin-top: 0; }
+  .wh-final.wh-f2-row2 { grid-template-columns: 1fr; row-gap: 16px; }
+  .wh-f2-kitchen { height: auto; aspect-ratio: 1 / 1; }
+}
+.wh-f2-row1 .wh-f2-a { aspect-ratio: 377 / 501; }
+.wh-f2-row1 .wh-f2-b { aspect-ratio: 266 / 422; }
+.wh-f2-row1 .wh-f2-c, .wh-f2-row1 .wh-f2-d { aspect-ratio: 322 / 422; }
+.wh-f2-row1 .zoom img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 899px) { .wh-f2-row1 .zoom { aspect-ratio: 3 / 4 !important; } }
+
+/* FIFI: one "Sketches" label above the three sketch columns */
+.fifi-sk-title { margin-bottom: clamp(14px, 1.6vw, 22px); }

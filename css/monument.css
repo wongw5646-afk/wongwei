@@ -218,3 +218,10 @@
 .sk-set:hover img, .sk-set:focus-visible img, .sk-set img { filter: none !important; }
 .sk-set:hover, .sk-set:focus-visible, .sk-set:hover .sks-frame { box-shadow: none !important; transform: none !important; outline: none; }
 .sk-item img.sk-fill { object-fit: cover !important; }
+
+/* Hand Models: a lone card on the last row sits in the middle */
+@media (min-width: 701px) {
+  [data-skill="hand-models"] .sk-grid > .sk-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(20px, 2.6vw, 40px) / 2);
+  }
+}

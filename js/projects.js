@@ -367,7 +367,7 @@ images: [
     id: "hand-models",
     title: "Hand Models",
     page: "hand-models.html",
-    tagline: "Things I made by hand: a gift box and a carved wooden spoon.",
+    tagline: "Things I made by hand: a gift box, a carved wooden spoon and a handheld game.",
     thumb: "skills/hand-spoon-1.jpg",
     initials: "Hm",
     // each { set: [...] } is ONE card; hover it and click the arrows to flip through its photos.
@@ -381,6 +381,10 @@ images: [
       { caption: "Wooden spoon", set: [
         { src: "skills/hand-spoon-1.jpg", caption: "Hand-carved wooden spoon" },
         { src: "skills/hand-spoon-2.jpg", caption: "The spoon in use, in a glazed bowl", fill: "0% 45%" }   // fill: photo fills the card (arm runs off the left edge)
+      ] },
+      { caption: "Handheld game", set: [
+        { src: "skills/hand-game-1.jpg", caption: "Star-shaped handheld game model", fill: "50% 30%" },
+        { src: "skills/hand-game-2.jpg", caption: "The game model held in a hand", fill: "50% 62%" }
       ] }
     ]
   }

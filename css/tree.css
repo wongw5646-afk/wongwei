@@ -287,3 +287,7 @@
    hovering brings the full picture in */
 .leaf.proj .leaf-img { opacity: .5; filter: blur(1.2px) saturate(.6); mix-blend-mode: luminosity; transition: opacity .4s, scale .6s cubic-bezier(.2, .8, .2, 1), filter .4s; }
 .leaf.proj.on .leaf-img { opacity: 1; filter: none; mix-blend-mode: normal; }
+
+/* project leaves lighter: the picture shows clearly, with only a soft hint of the leaf colour */
+.leaf.proj .leaf-img { opacity: .85; filter: blur(2px) saturate(.85) brightness(1.06); mix-blend-mode: normal; }
+.leaf.proj.on .leaf-img { opacity: 1; filter: none; }

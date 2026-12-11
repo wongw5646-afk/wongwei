@@ -24,6 +24,10 @@
     menu.className = "nav-menu";
     menu.setAttribute("role", "menu");
     // one "Projects" row (instead of listing every project); clicking it opens the all-projects page
+    var plab = document.createElement("span");   // small "PROJECTS" heading, like "SKILLS"
+    plab.className = "nm-label nm-label-first";
+    plab.textContent = "Projects";
+    menu.appendChild(plab);
     var p0 = PROJECTS[0];
     var all = document.createElement("a");
     all.href = "projects.html";
