@@ -23,19 +23,16 @@
     var menu = document.createElement("div");
     menu.className = "nav-menu";
     menu.setAttribute("role", "menu");
-    PROJECTS.forEach(function (p, i) {
-      var a = document.createElement("a");
-      a.href = projectLink(p);
-      a.setAttribute("role", "menuitem");
-      a.style.setProperty("--pc", p.color || "var(--accent)");
-      var img = projectImg(p, p.thumb || p.hero);
-      a.innerHTML =
-        '<span class="nm-thumb"><img src="' + img + '" alt="" loading="lazy" style="object-position:' + (p.thumbFocus || "50% 50%") + '"></span>' +
-        '<span class="nm-text"><span class="nm-num">0' + (i + 1) + '</span><span class="nm-title"></span><span class="nm-tag"></span></span>';
-      a.querySelector(".nm-title").textContent = p.title;
-      a.querySelector(".nm-tag").textContent = p.tagline || "";
-      menu.appendChild(a);
-    });
+    // one "Projects" row (instead of listing every project); clicking it opens the all-projects page
+    var p0 = PROJECTS[0];
+    var all = document.createElement("a");
+    all.href = "projects.html";
+    all.setAttribute("role", "menuitem");
+    all.innerHTML =
+      '<span class="nm-thumb"><img src="' + projectImg(p0, p0.thumb || p0.hero) + '" alt="" loading="lazy" style="object-position:' + (p0.thumbFocus || "50% 50%") + '"></span>' +
+      '<span class="nm-text"><span class="nm-title">Projects</span><span class="nm-tag"></span></span>';
+    all.querySelector(".nm-tag").textContent = PROJECTS.map(function (p) { return p.title; }).join(", ");
+    menu.appendChild(all);
     // extra skill pages (CAD Renders, Photoshop...) from window.SKILLS in js/projects.js
     if (window.SKILLS && SKILLS.length) {
       var lab = document.createElement("span");

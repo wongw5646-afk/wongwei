@@ -1520,3 +1520,42 @@ body :is(#__, *), body :is(#__, *)::before, body :is(#__, *)::after {
 .nm-dl { font-size: 1.4rem !important; }
 @media (max-width: 520px) { .nav-menu.nav-menu-small { right: -20px; } }
 @media (max-width: 420px) { .topbar .nav .nav-caret { display: none; } }
+
+/* ---- Projects page: hover a card ---- */
+.p-card .thumb { position: relative; transition: border-radius .5s ease, box-shadow .3s ease; }
+.p-card .thumb img { transition: transform .5s ease; }
+.p-card .p-hover {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(15, 27, 61, .55); opacity: 0; transition: opacity .3s ease;
+}
+.p-card .p-hover-btn {
+  background: #FF3D8B; color: #fff; font-weight: 700; font-size: 1rem;
+  padding: 12px 22px; border-radius: 999px; translate: 0 12px; transition: translate .3s ease;
+}
+.p-card .p-hover-btn b { display: inline-block; transition: translate .3s ease; }
+.p-card:hover, .p-card:focus-visible { transform: translateY(-8px); }
+.p-card:hover .thumb, .p-card:focus-visible .thumb { box-shadow: 0 0 0 5px #FF3D8B, 0 22px 40px rgba(0,0,0,.4); }
+.p-card:hover .thumb img, .p-card:focus-visible .thumb img { transform: scale(1.08); }
+.p-card:hover .p-hover, .p-card:focus-visible .p-hover { opacity: 1; }
+.p-card:hover .p-hover-btn, .p-card:focus-visible .p-hover-btn { translate: 0 0; }
+.p-card:hover .p-hover-btn b { translate: 4px 0; }
+.p-card:hover h3 { color: #FF3D8B; }
+@media (hover: none) { .p-card .p-hover { display: none; } }
+
+/* FIFI foam models a little bigger (they spill into the side gaps) */
+@media (min-width: 900px) {
+  .case-foam .foam-a, .case-foam .foam-b { width: 118%; }
+  .case-foam .foam-a { justify-self: start; }
+  .case-foam .foam-b { justify-self: end; }
+}
+
+/* "Projects" heading link at the top of the Projects menu */
+.nav-menu a.nm-label-link { display: flex; align-items: center; gap: 8px; grid-template-columns: none; margin: 4px 12px 6px; padding: 6px 0 0; border-top: 0; border-radius: 0; color: var(--muted); }
+.nav-menu a.nm-label-link:hover, .nav-menu a.nm-label-link:focus-visible { background: none; color: #FF3D8B; }
+.nav-menu a.nm-label-link span { transition: translate .2s; }
+.nav-menu a.nm-label-link:hover span { translate: 3px 0; }
+
+/* Projects menu: single "All projects" row with a 4-photo thumbnail */
+.nm-label.nm-label-first { border-top: 0; padding-top: 4px; }
+.nm-thumb.nm-collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--white); }
+.nm-thumb.nm-collage img { width: 100%; height: 100%; object-fit: cover; }

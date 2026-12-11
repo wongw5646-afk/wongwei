@@ -171,3 +171,49 @@
 }
 .sk-item.has-hover:hover .sk-hover, .sk-item.has-hover:focus-visible .sk-hover { opacity: 1; filter: blur(0); transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .sk-item.has-hover .sk-hover { filter: none; transform: none; } }
+
+/* ---- Skill carousel (Hand Models) ---- */
+.sk-grid.sk-carousel { display: block !important; position: relative; overflow: hidden; padding: 10px 0 !important; }
+.skc-track { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); transition: transform .6s cubic-bezier(.22, .8, .24, 1); will-change: transform; }
+.sk-carousel .sk-item { flex: 0 0 min(58%, 760px); width: auto; margin: 0; cursor: pointer; opacity: .4; transform: scale(.84); transition: opacity .5s, transform .6s cubic-bezier(.22, .8, .24, 1); }
+.sk-carousel .sk-item.is-active { opacity: 1; transform: none; cursor: zoom-in; }
+.sk-carousel .sk-item img { aspect-ratio: 4 / 3; object-fit: contain !important; background: #fff !important; border-radius: 16px; }
+.sk-carousel .sk-cap { text-align: center; opacity: 0; transition: opacity .4s; }
+.sk-carousel .sk-item.is-active .sk-cap { opacity: 1; }
+.skc-arrow { position: absolute; top: 45%; translate: 0 -50%; z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FF3D8B; color: #fff; font-size: 1.3rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s; }
+.skc-arrow:hover { transform: scale(1.08); }
+.skc-prev { left: max(var(--edge, 24px), calc(21% - 26px)); }
+.skc-next { right: max(var(--edge, 24px), calc(21% - 26px)); }
+.skc-dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.skc-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.3); cursor: pointer; transition: width .3s, background .3s; }
+.skc-dots button.is-active { width: 28px; background: #FF3D8B; }
+@media (max-width: 700px) {
+  .sk-carousel .sk-item { flex-basis: 80%; }
+  .skc-arrow { width: 42px; height: 42px; font-size: 1.1rem; }
+  .skc-prev { left: 8px; } .skc-next { right: 8px; }
+}
+
+/* ---- Skill photos "together" (Hand Models): one white panel, photos side by side ---- */
+.sk-grid.sk-together { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0 !important; margin: 0 var(--edge, 24px); padding: clamp(14px, 2vw, 30px) !important; background: #fff; border-radius: 18px; }
+.sk-together .sk-item { margin: 0; }
+.sk-together .sk-item img { aspect-ratio: 1 / 1; object-fit: contain !important; background: #fff !important; border-radius: 0; }
+.sk-together .sk-cap { display: none; }
+@media (max-width: 700px) { .sk-grid.sk-together { grid-template-columns: 1fr !important; } }
+
+/* ---- Skill card with several photos (Hand Models): one photo at a time, arrows on hover ---- */
+.sk-set .sks-frame { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #fff; }
+.sk-set .sks-frame img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain !important; background: #fff !important; border-radius: 0; opacity: 0; transition: opacity .45s ease; }
+.sk-set .sks-frame img.is-on { opacity: 1; }
+.sk-set .sks-arrow { position: absolute; top: calc(50% - 22px); translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #FF3D8B; color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); opacity: 0; transition: opacity .25s, transform .2s; }
+.sk-set .sks-prev { left: 14px; } .sk-set .sks-next { right: 14px; }
+.sk-set:hover .sks-arrow, .sk-set:focus-within .sks-arrow { opacity: 1; }
+.sk-set .sks-arrow:hover { transform: scale(1.1); }
+.sk-set .sks-dots { position: absolute; left: 0; right: 0; top: calc(100% - 52px); display: flex; justify-content: center; gap: 7px; z-index: 2; pointer-events: none; }
+.sk-set .sks-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(15,27,61,.25); transition: width .3s, background .3s; }
+.sk-set .sks-dots i.is-on { width: 22px; background: #FF3D8B; }
+.sk-set.sks-single .sks-arrow, .sk-set.sks-single .sks-dots { display: none; }
+@media (hover: none) { .sk-set .sks-arrow { opacity: 1; } }
+.sk-set .sks-frame img.sks-fill { object-fit: cover !important; }
+/* Hand Models cards: no lighten or glow on hover */
+.sk-set:hover img, .sk-set:focus-visible img, .sk-set img { filter: none !important; }
+.sk-set:hover, .sk-set:focus-visible, .sk-set:hover .sks-frame { box-shadow: none !important; transform: none !important; outline: none; }

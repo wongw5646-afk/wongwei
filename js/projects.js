@@ -361,5 +361,26 @@ images: [
   { src: "skills/ps-sneaker.jpg", caption: "Velcro sneaker rendering" },
   { src: "skills/ps-phones.jpg", caption: "Phone in three colourways" }
 ]
+  },
+  {
+    id: "hand-models",
+    title: "Hand Models",
+    page: "hand-models.html",
+    tagline: "Things I made by hand: a gift box and a carved wooden spoon.",
+    thumb: "skills/hand-spoon-1.jpg",
+    initials: "Hm",
+    // each { set: [...] } is ONE card; hover it and click the arrows to flip through its photos.
+    // To add another model: copy a { caption, set: [...] } block and change the pictures.
+    images: [
+      { caption: "Gift box", set: [
+        { src: "skills/hand-box-1.jpg", caption: "White box with a rainbow logo" },
+        { src: "skills/hand-box-2.jpg", caption: "Lid lifted: dried petals inside" },
+        { src: "skills/hand-box-3.jpg", caption: "Opened, with a thank-you card" }
+      ] },
+      { caption: "Wooden spoon", set: [
+        { src: "skills/hand-spoon-1.jpg", caption: "Hand-carved wooden spoon" },
+        { src: "skills/hand-spoon-2.jpg", caption: "The spoon in use, in a glazed bowl", fill: "0% 45%" }   // fill: photo fills the card (arm runs off the left edge)
+      ] }
+    ]
   }
 ];
